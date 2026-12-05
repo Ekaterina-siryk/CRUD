@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.app-container {
+  max-width: 760px;
+  padding: 28px 36px;
+}
+
+/* Шапка */
+.notes-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.notes-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.refresh-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #222222;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background-color: #f4f4f4;
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.refresh-btn.spinning svg {
+  animation: spin 0.8s linear infinite;
+}
+
+.notes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+.empty-text {
+  color: #666666;
+  margin-bottom: 32px;
+}
+
+.note-card {
+  position: relative;
+  width: 240px;
+  min-height: 150px;
+  border: 1px solid #222222;
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.note-content {
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #222222;
+  background-color: #ffffff;
+  color: #e53935;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background-color: #fff1f0;
+}
+
+/* Форма добавления */
+.notes-form {
+  max-width: 360px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #222222;
+}
+
+.textarea-wrapper {
+  position: relative;
+  border: 1px solid #222222;
+  background-color: #ffffff;
+}
+
+.textarea-wrapper textarea {
+  width: 100%;
+  min-height: 110px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  padding: 12px 48px 12px 12px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.submit-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #222222;
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 0 0 2px;
+  transition: background-color 0.15s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #f4f4f4;
+}
+
+.error-banner {
+  padding: 10px 14px;
+  margin-bottom: 24px;
+  border: 1px solid #ffa39e;
+  background-color: #fff1f0;
+  color: #cf1322;
+  font-size: 14px;
+}
+
+.error-msg {
+  margin-top: 6px;
+  color: #cf1322;
+  font-size: 13px;
+}
